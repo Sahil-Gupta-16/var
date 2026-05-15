@@ -1,0 +1,153 @@
+## Lex Programs (`*.l`)
+**Files:** `1-cpp.l`, `1-java.l`, `1-python.l`
+**Execution Instructions:**
+```bash
+lex <filename>.l   # e.g., lex 1-cpp.l
+gcc lex.yy.c -ll   # or -lfl
+./a.out
+```
+*(Press `Ctrl+D` after providing the input on Linux/macOS, or `Ctrl+Z` on Windows)*
+
+**Sample Input (`1-cpp.l`, `1-java.l`, `1-python.l`):**
+```text
+int main() {
+    int a = 10;
+    // this is a comment
+    return 0;
+}
+```
+
+---
+
+## Python Programs (`*.py`)
+**Execution Instructions:**
+```bash
+python3 <filename>.py
+```
+
+### `1-token.py` (Lexical Analyzer in Python)
+**Sample Input:**
+```text
+int main() {
+    int x = 5 + 10;
+}
+END
+```
+
+### `2-lr.py` (Left Recursion Elimination)
+**Sample Input:**
+```text
+1
+E->E+T|T
+```
+
+### `3-lf.py` (Left Factoring)
+**Sample Input:**
+```text
+1
+S->iEtS|iEtSeS|a
+```
+
+### `4-first.py` (First Computation)
+**Sample Input:**
+```text
+2
+S->AB
+A->a|b
+```
+
+### `5-follow.py` (Follow Computation)
+**Sample Input:**
+```text
+3
+S->AB
+A->a
+B->b
+```
+
+### `6-ll1.py` (LL(1) Parser)
+*(Assuming grammar is hardcoded and it asks for input string)*
+**Sample Input:**
+```text
+id+id*id
+```
+
+### `6-slr.py` (SLR Parser)
+**Sample Input:**
+```text
+id*id+id
+```
+
+### `7-in-to-post.py` (Infix to Postfix)
+**Sample Input:**
+```text
+A+(B*C)-(D/E)
+```
+
+### `8-in-to-pre.py` (Infix to Prefix)
+**Sample Input:**
+```text
+A+(B*C)-(D/E)
+```
+
+### `9-quad.py` (Quadruples)
+**Sample Input:**
+```text
+ABC*+DE/-
+```
+
+### `10-triples.py` (Triples)
+**Sample Input:**
+```text
+ABC*+DE/-
+```
+
+### `11-basic-blocks.py` (Basic Blocks)
+**Sample Input:**
+```text
+4
+t1 = a + b
+t2 = c * d
+t3 = t1 - t2
+x = t3
+```
+
+### `12-assembler.py` (Assembler / Pass 1 or 2)
+**Sample Input:**
+```text
+4
+START 1000
+READ A
+READ B
+END
+```
+
+### `13-macro.py` (Macro Processor)
+**Sample Input:**
+```text
+5
+MACRO M1
+LDA A
+MEND
+M1
+END
+```
+
+### `14-blocks.py` (Control Flow / Basic Blocks)
+**Sample Input:**
+```text
+4
+a = 1
+b = 2
+c = a + b
+d = c * 2
+```
+
+### `15-symtab.py` (Symbol Table Generation)
+**Sample Input:**
+```text
+3
+int a
+float b
+char c
+```
