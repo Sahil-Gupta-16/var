@@ -10,8 +10,14 @@ gcc lex.yy.c -ll   # or -lfl
 
 **Sample Input (`1-cpp.l`, `1-java.l`, `1-python.l`):**
 ```text
+#include <stdio.h>
 int main() {
     int a = 10;
+    float b = 20.5;
+    char c = 'x';
+    if (a > 5) {
+        printf("Hello World");
+    }
     // this is a comment
     return 0;
 }
@@ -28,8 +34,15 @@ python3 <filename>.py
 ### `1-token.py` (Lexical Analyzer in Python)
 **Sample Input:**
 ```text
+#include <stdio.h>
 int main() {
     int x = 5 + 10;
+    float y = 3.14;
+    char str[] = "hello";
+    if (x > 0) {
+        printf("%d", x);
+    }
+    return 0;
 }
 END
 ```
@@ -37,117 +50,158 @@ END
 ### `2-lr.py` (Left Recursion Elimination)
 **Sample Input:**
 ```text
-1
+4
 E->E+T|T
+A->A*B|B
+S->S+A|A
+T->T*F|F
 ```
 
 ### `3-lf.py` (Left Factoring)
 **Sample Input:**
 ```text
-1
+4
 S->iEtS|iEtSeS|a
+A->abc|abd|abe
+B->xy|xyz|xyzw
+T->pqr|pqs|prt
 ```
 
 ### `4-first.py` (First Computation)
 **Sample Input:**
 ```text
-2
+5
 S->AB
 A->a|b
+B->c|d
+C->e|f
+D->g|h
 ```
 
 ### `5-follow.py` (Follow Computation)
 **Sample Input:**
 ```text
-3
+6
 S->AB
 A->a
 B->b
+C->c
+D->d
+E->e
 ```
 
 ### `6-ll1.py` (LL(1) Parser)
 *(Assuming grammar is hardcoded and it asks for input string)*
 **Sample Input:**
 ```text
-id+id*id
+id+id*id/id-id
 ```
 
 ### `6-slr.py` (SLR Parser)
 **Sample Input:**
 ```text
-id*id+id
+id*id+id/id-id
 ```
 
 ### `7-in-to-post.py` (Infix to Postfix)
 **Sample Input:**
 ```text
-A+(B*C)-(D/E)
+A+(B*C)-(D/E)^F*G/H+I-J
 ```
 
 ### `8-in-to-pre.py` (Infix to Prefix)
 **Sample Input:**
 ```text
-A+(B*C)-(D/E)
+A+(B*C)-(D/E)^F*G/H+I-J
 ```
 
 ### `9-quad.py` (Quadruples)
 **Sample Input:**
 ```text
-ABC*+DE/-
+ABC*+DE/-FGH*+IJ/KL-
 ```
 
 ### `10-triples.py` (Triples)
 **Sample Input:**
 ```text
-ABC*+DE/-
+ABC*+DE/-FGH*+IJ/KL-
 ```
 
 ### `11-basic-blocks.py` (Basic Blocks)
 **Sample Input:**
 ```text
-4
+8
 t1 = a + b
 t2 = c * d
 t3 = t1 - t2
-x = t3
+t4 = e / f
+t5 = t3 + t4
+t6 = g * h
+t7 = t5 - t6
+x = t7
 ```
 
 ### `12-assembler.py` (Assembler / Pass 1 or 2)
 **Sample Input:**
 ```text
-4
+9
 START 1000
 READ A
 READ B
+MOVER AREG A
+ADD AREG B
+MOVEM AREG C
+PRINT C
+STOP
 END
 ```
 
 ### `13-macro.py` (Macro Processor)
 **Sample Input:**
 ```text
-5
+10
 MACRO M1
 LDA A
+ADD B
+STA C
+MEND
+MACRO M2
+MUL D
+SUB E
 MEND
 M1
+M2
 END
 ```
 
 ### `14-blocks.py` (Control Flow / Basic Blocks)
 **Sample Input:**
 ```text
-4
+10
 a = 1
 b = 2
 c = a + b
 d = c * 2
+e = d - a
+f = e / b
+g = f + c
+h = g * d
+i = h - e
+j = i + f
 ```
 
 ### `15-symtab.py` (Symbol Table Generation)
 **Sample Input:**
 ```text
-3
+10
 int a
 float b
 char c
+double d
+short e
+long f
+unsigned int g
+char h
+float i
+int j
 ```
